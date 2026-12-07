@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nCino Developer Interview Prep Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #dce3ed;
+      --text: #0f172a;
+      --muted: #526075;
+      --accent: #0f62fe;
+      --accent-soft: rgba(15, 98, 254, 0.1);
+      --accent-2: #009d9a;
+      --trap-bg: #fff8eb;
+      --trap-border: #f59e0b;
+      --trap-text: #92400e;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #4d8dff;
+      --accent-soft: rgba(77, 141, 255, 0.14);
+      --accent-2: #2dd4bf;
+      --trap-bg: rgba(245, 158, 11, 0.12);
+      --trap-border: #fbbf24;
+      --trap-text: #fde68a;
+      --ok: #4ade80;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --bad: #f87171;
+      --bad-bg: rgba(239, 68, 68, 0.16);
+      --code-bg: #020617;
+      --code-text: #e2e8f0;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      margin: 0 0 0.5rem;
+      line-height: 1.2;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .title-block h1 {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      color: #fff;
+      opacity: 0.92;
+    }
+
+    .kbd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+      color: var(--muted);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-width: 170px;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 9px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* View Switcher */
+    .view-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .pill {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(15, 98, 254, 0.25);
+    }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .rail {
+      position: sticky;
+      top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+
+    .rail-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.25rem 0.5rem 0.6rem;
+    }
+
+    .rail-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .rail-item:hover {
+      background: var(--surface-2);
+    }
+
+    .rail-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .rail-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-right: 0.35rem;
+    }
+
+    .rail-check {
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Content Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .mod-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .mod-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    .mod-why {
+      background: var(--surface-2);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .subtabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .subtab {
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .subtab.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+
+    .point-box {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+      background: var(--surface);
+    }
+
+    .point-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      color: var(--accent);
+    }
+
+    .point-box ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .point-box li {
+      margin-bottom: 0.35rem;
+    }
+
+    .trap-box {
+      background: var(--trap-bg);
+      border: 1px solid var(--trap-border);
+      border-left-width: 5px;
+      color: var(--trap-text);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    .trap-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.88rem;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table.cmp th, table.cmp td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.cmp th {
+      background: var(--surface-2);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Code Blocks */
+    .code-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 1rem;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    pre.code-body {
+      margin: 0;
+      padding: 1rem;
+      background: var(--code-bg);
+      color: var(--code-text);
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .code-note {
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Quiz */
+    .quiz-q {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-q h4 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 0.45rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent); }
+    .quiz-opt.right { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .quiz-opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+
+    .quiz-exp {
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: var(--surface-2);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* 3D Flashcards */
+    .fc-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .fc-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      height: 320px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      background: var(--surface-2);
+    }
+
+    .fc-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    /* Scenarios */
+    .scen-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      background: var(--surface);
+    }
+
+    .scen-lvl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      display: inline-block;
+    }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface-2);
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+    }
+
+    .timer-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    textarea.scratch {
+      width: 100%;
+      min-height: 95px;
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    details.model-ans {
+      margin-top: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      background: var(--surface-2);
+    }
+
+    details.model-ans summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Plan & Cheat Sheet */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .plan-day {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      background: var(--surface);
+    }
+
+    .plan-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1rem;
+    }
+
+    .cheat-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      background: var(--surface);
+    }
+
+    dl.cheat-dl {
+      margin: 0.6rem 0 0;
+    }
+
+    dl.cheat-dl dt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.6rem;
+    }
+
+    dl.cheat-dl dd {
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Search Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 5vh 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex !important;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .modal-results {
+      overflow-y: auto;
+      padding: 0.75rem 1.1rem 1.1rem;
+    }
+
+    .search-hit {
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.55rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-hit:hover {
+      border-color: var(--accent);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        position: static;
+        max-height: none;
+        display: flex;
+        overflow-x: auto;
+        gap: 0.4rem;
+        padding: 0.6rem;
+      }
+      .rail-title { display: none; }
+      .rail-item {
+        white-space: nowrap;
+        width: auto;
+        margin-bottom: 0;
+      }
+    }
+
+    @media print {
+      .view-pills, .actions, .rail, .subtabs { display: none !important; }
+      .workspace { grid-template-columns: 1fr; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="title-block">
+          <span class="eyebrow">Bank Operating System · Salesforce Platform</span>
+          <h1>nCino Developer Interview Prep Workbench</h1>
+          <p class="subtitle">Master <code>LLC_BI</code>, <code>nFORCE</code>, <code>nFUSE</code>, Data Modeling, Apex Bean Registry, UI Routes, and Relational Data Deployment.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btnSearch" type="button">Search <span class="kbd">Ctrl+K</span></button>
+          <button class="btn" id="btnTheme" type="button">Theme</button>
+          <button class="btn" id="btnPrint" type="button">Print</button>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <span class="progress-label" id="progressLabel">0 / 10 modules completed</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </header>
+
+    <nav class="view-pills" id="viewPills">
+      <button class="pill active" data-view="modules">Modules (Learn · Code · Quiz)</button>
+      <button class="pill" data-view="flashcards">3D Flashcards</button>
+      <button class="pill" data-view="scenarios">Interview Scenarios</button>
+      <button class="pill" data-view="plan">7-Day Study Plan</button>
+      <button class="pill" data-view="cheat">Cheat Sheet</button>
+      <button class="pill" data-view="starred">Starred Review</button>
+    </nav>
+
+    <!-- MODULES VIEW -->
+    <section id="view-modules" class="workspace">
+      <aside class="rail" id="moduleRail"></aside>
+      <main class="card" id="moduleMain"></main>
+    </section>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="hidden">
+      <div class="fc-wrap">
+        <div class="fc-controls">
+          <div>
+            <button class="btn" id="fcPrev" type="button">← Prev</button>
+            <button class="btn" id="fcNext" type="button">Next →</button>
+            <button class="btn" id="fcShuffle" type="button">Shuffle</button>
+          </div>
+          <span class="mono" id="fcCounter" style="font-size:0.85rem;color:var(--muted);">1 / 20</span>
+        </div>
+        <div class="fc-stage" id="fcStage" tabindex="0">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face">
+              <span class="fc-tag" id="fcTagFront">TAG</span>
+              <h2 id="fcQ" style="font-size:1.35rem;">Question</h2>
+              <p style="color:var(--muted);font-size:0.82rem;margin-top:1rem;">Click card or press Space / Enter to flip</p>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-tag" id="fcTagBack">ANSWER</span>
+              <p id="fcA" style="font-size:1.05rem;max-width:600px;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENARIOS VIEW -->
+    <section id="view-scenarios" class="hidden">
+      <div class="timer-bar">
+        <div>
+          <strong>5-Minute Architecture Practice Timer</strong>
+          <div style="font-size:0.82rem;color:var(--muted);">Explain your approach aloud, jot bullet points in the scratchpad, then compare with the Model Senior Answer.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.6rem;">
+          <span class="timer-clock" id="timerClock">05:00</span>
+          <button class="btn btn-primary" id="timerStart" type="button">Start</button>
+          <button class="btn" id="timerReset" type="button">Reset</button>
+        </div>
+      </div>
+      <div id="scenariosList"></div>
+    </section>
+
+    <!-- 7-DAY PLAN VIEW -->
+    <section id="view-plan" class="hidden">
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <!-- CHEAT SHEET VIEW -->
+    <section id="view-cheat" class="hidden">
+      <div class="cheat-grid" id="cheatGrid"></div>
+    </section>
+
+    <!-- STARRED VIEW -->
+    <section id="view-starred" class="hidden">
+      <div class="card" id="starredList"></div>
+    </section>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <input class="modal-input" id="searchInput" type="text" placeholder="Search modules, LLC_BI objects, nFORCE, nFUSE, traps, code..." />
+        <button class="btn" id="searchClose" type="button">×</button>
+      </div>
+      <div class="modal-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    const MODULES = [
+      {
+        id: "arch",
+        title: "nCino Platform & Package Architecture",
+        tag: "Foundation · Managed Packages",
+        why: "Interviewers immediately test whether you understand that nCino is a multi-package Bank Operating System built on Salesforce, not a custom standalone app. Knowing which namespace owns what separates true nCino devs from generic Salesforce devs.",
+        points: [
+          {
+            h: "Core Managed Package Namespaces",
+            items: [
+              "<strong>LLC_BI (Loan Lifecycle / Core):</strong> Owns banking domain objects: Loans, Product Packages, Collateral, Covenants, Fees, Deposits, Treasury, and Document Manager.",
+              "<strong>nFORCE (Framework & UI Engine):</strong> Owns Routes, Screens, Screen Sections, Section Configurations, Bean Registry, UnitOfWork, and Cross-Package Services.",
+              "<strong>nFUSE (Integration Middleware):</strong> Owns Transaction Logs, Service Providers, Plugins, and standardized callout orchestration to Core Banking, Credit Bureaus, and eSign.",
+              "<strong>nDESIGN / nPORTAL / nIQ:</strong> Layout/widgets, Customer Portal (Community/Experience Cloud), and Automated Spreading/AI."
+            ]
+          },
+          {
+            h: "Salesforce vs. nCino Architectural Layers",
+            table: {
+              headers: ["Layer", "Standard Salesforce", "nCino Equivalent"],
+              rows: [
+                ["UI Navigation & Layout", "Lightning App Builder / FlexiPages / Page Layouts", "<code>nFORCE__Route__c</code> → <code>nFORCE__Screen__c</code> → <code>nFORCE__Screen_Section__c</code>"],
+                ["Form Fields", "Page Layout Sections", "Field Sets mapped via <code>nFORCE__Section_Configuration__c</code>"],
+                ["Business Logic DI", "Direct Apex class instantiation", "<code>nFORCE.BeanRegistry</code> + <code>nFORCE.ACrossPackageService</code>"],
+                ["Integrations", "Raw <code>HttpRequest</code> / Named Credentials", "<code>nFUSE.SendService</code> + <code>nFUSE__Transaction_Log__c</code>"],
+                ["Config Migration", "Metadata API / SFDX", "Relational Data Migration via <code>lookupKey__c</code> External IDs"]
+              ]
+            }
+          }
+        ],
+        trap: "Saying 'I edit the Loan Page Layout to add fields to the nCino Loan UI.' In nCino, the main Loan workspace is driven by nFORCE Routes, Screens, and Field Sets—not standard Page Layouts!",
+        code: [
+          {
+            title: "Checking Installed nCino Packages & System Properties in Apex",
+            lang: "apex",
+            body: `// Inspecting nCino system properties (e.g., trigger bypass or feature flags)
+LLC_BI__System_Properties__c prop = LLC_BI__System_Properties__c.getInstance('Default');
+if (prop != null && prop.LLC_BI__Is_Active__c) {
+    System.debug('nCino System Property Active');
+}
+
+// Querying nFORCE Route metadata for a given app
+List<nFORCE__Route__c> routes = [
+    SELECT Id, Name, nFORCE__App__c, nFORCE__Screen__c, nFORCE__lookupKey__c
+    FROM nFORCE__Route__c
+    WHERE nFORCE__App__c LIKE 'loan%'
+    LIMIT 20
+];`,
+            note: "Notice that nCino routes and system properties are sObjects queried via SOQL, not Custom Metadata Types."
+          }
+        ],
+        quiz: [
+          {
+            q: "Which nCino managed package owns Routes, Screens, BeanRegistry, and Cross-Package Services?",
+            opts: ["LLC_BI", "nFORCE", "nFUSE", "nDESIGN"],
+            ans: 1,
+            exp: "nFORCE is nCino's core application framework package housing UI routing, BeanRegistry, UnitOfWork, and Cross-Package Services."
+          },
+          {
+            q: "Where do you typically add a new field so it appears inside an existing nCino Loan Screen Section?",
+            opts: ["Standard Salesforce Loan Page Layout", "The Field Set referenced by nFORCE__Section_Configuration__c", "Global Value Set", "Custom Metadata Type"],
+            ans: 1,
+            exp: "nCino Screen Sections bind to Salesforce Field Sets (via Section Configuration or Section Resource) rather than standard Page Layouts."
+          }
+        ]
+      },
+      {
+        id: "datamodel",
+        title: "Core Banking Data Model (LLC_BI)",
+        tag: "Data Model · Relationships",
+        why: "Commercial and retail lending deals have complex many-to-many relationships (multiple borrowers, guarantors, shared collateral, multi-facility packages). Modeling errors here cause broken Credit Memos and reporting.",
+        points: [
+          {
+            h: "Deal & Facility Hierarchy",
+            items: [
+              "<strong>LLC_BI__Product_Package__c:</strong> The top-level commercial deal/credit relationship container aggregating multiple Loans, Credit Memo, and Approvals.",
+              "<strong>LLC_BI__Loan__c:</strong> Individual credit facility. Supports parent/child (Master Line & Takedowns/Sub-loans) via <code>LLC_BI__Parent_Loan__c</code>.",
+              "<strong>LLC_BI__Account__c (on Loan):</strong> Primary borrower lookup, while <code>LLC_BI__Legal_Entities__c</code> models <em>all</em> Entity Involvement (Borrowers, Co-Borrowers, Guarantors, Pledgors) with roles and ownership %."
+            ]
+          },
+          {
+            h: "Collateral, Covenants & Connections",
+            items: [
+              "<strong>Collateral:</strong> <code>LLC_BI__Collateral__c</code> (the asset) linked to Loans via junction <code>LLC_BI__Loan_Collateral2__c</code> (tracks Pledge Amount, Lien Position, Advance Rate) and to Accounts via <code>LLC_BI__Account_Collateral__c</code>.",
+              "<strong>Covenants:</strong> <code>LLC_BI__Covenant2__c</code> (definition & frequency) → <code>LLC_BI__Covenant_Compliance2__c</code> (periodic test results) → <code>LLC_BI__Loan_Covenant__c</code> (junction to Loan).",
+              "<strong>Connections:</strong> <code>LLC_BI__Connection__c</code> models Account-to-Account or Contact-to-Account relationships (e.g., Household, Beneficial Owner, Subsidiary)."
+            ]
+          }
+        ],
+        trap: "Querying only LLC_BI__Loan__c.LLC_BI__Account__c when asked for all borrowers/guarantors on a loan. You MUST query LLC_BI__Legal_Entities__c (Entity Involvement) to capture guarantors, co-borrowers, and ownership percentages.",
+        code: [
+          {
+            title: "Querying Full Deal Context (Package → Loans → Entities → Collateral)",
+            lang: "apex",
+            body: `public static List<LLC_BI__Loan__c> getLoansWithEntitiesAndCollateral(Id productPackageId) {
+    return [
+        SELECT Id, Name, LLC_BI__Amount__c, LLC_BI__Stage__c, LLC_BI__Status__c,
+               LLC_BI__Product_Line__c, LLC_BI__Product_Type__c, LLC_BI__Product__c,
+               (SELECT Id, LLC_BI__Account__r.Name, LLC_BI__Borrower_Type__c,
+                       LLC_BI__Ownership__c, LLC_BI__Contingent_Type__c
+                FROM LLC_BI__Legal_Entities__r),
+               (SELECT Id, LLC_BI__Collateral__r.Name, LLC_BI__Lien_Position__c,
+                       LLC_BI__Current_Lendable_Value__c
+                FROM LLC_BI__Loan_Collateral__r)
+        FROM LLC_BI__Loan__c
+        WHERE LLC_BI__Product_Package__c = :productPackageId
+    ];
+}`,
+            note: "Always verify exact child relationship names in your org's Schema Builder or Workbench before deploying."
+          }
+        ],
+        quiz: [
+          {
+            q: "Which object serves as the junction between LLC_BI__Loan__c and LLC_BI__Collateral__c to store Lien Position and Pledge Amount?",
+            opts: ["LLC_BI__Collateral_Type__c", "LLC_BI__Loan_Collateral2__c", "LLC_BI__Account_Collateral__c", "LLC_BI__Legal_Entities__c"],
+            ans: 1,
+            exp: "LLC_BI__Loan_Collateral2__c is the junction object linking a Loan to Collateral and storing deal-specific pledge/lien attributes."
+          },
+          {
+            q: "How does nCino represent multiple guarantors and co-borrowers on a single Loan?",
+            opts: ["Multiple Account lookup fields on Loan", "Contact Roles", "LLC_BI__Legal_Entities__c (Entity Involvement)", "OpportunityContactRole"],
+            ans: 2,
+            exp: "LLC_BI__Legal_Entities__c links Accounts to Loans (or Product Packages) with Borrower Type (Borrower, Guarantor, Co-Borrower)."
+          }
+        ]
+      },
+      {
+        id: "ui",
+        title: "nFORCE UI: Routes, Screens, Sections & LWC",
+        tag: "UI Framework · Configuration",
+        why: "Almost every nCino developer task involves adding a new tab, sub-route, conditional section, or custom LWC inside the nCino Loan or Product Package UI.",
+        points: [
+          {
+            h: "The nFORCE UI Hierarchy",
+            items: [
+              "<strong>Route Group (<code>nFORCE__Route_Group__c</code>):</strong> Connects a parent Route to child Routes (left-hand navigation tree) with display order and conditional rendering.",
+              "<strong>Route (<code>nFORCE__Route__c</code>):</strong> Defines a navigation endpoint (<code>nFORCE__App__c</code> URL slug, icon, and target <code>nFORCE__Screen__c</code>).",
+              "<strong>Screen (<code>nFORCE__Screen__c</code>):</strong> Container page composed of one or more Screen Sections.",
+              "<strong>Screen Section (<code>nFORCE__Screen_Section__c</code>):</strong> A collapsible/card section backed by a Section Resource (Field Set, Visualforce, Knockout, or LWC).",
+              "<strong>Section Configuration (<code>nFORCE__Section_Configuration__c</code>):</strong> Binds specific Field Sets or sObject paths to a Screen Section."
+            ]
+          },
+          {
+            h: "Extending nCino with LWC",
+            items: [
+              "Use standard <code>lightning/uiRecordApi</code> or Apex <code>@AuraEnabled</code> controllers inside custom LWCs.",
+              "Expose the LWC in nCino by wrapping it in an Aura/VF container or registering it via an <code>nFORCE__Screen_Section__c</code> resource, depending on your nCino release.",
+              "Use <code>nFORCE__Business_Rule__c</code> (Conditional Rendering) to show/hide Routes or Screen Sections dynamically based on Product Line, Stage, or Loan Amount."
+            ]
+          }
+        ],
+        trap: "Forgetting nFORCE__lookupKey__c when creating Routes or Screens manually in a Sandbox. Without unique lookup keys, deploying that UI config to UAT/Production will fail or create duplicate records.",
+        code: [
+          {
+            title: "LWC Controller Fetching Loan Summary for a Custom Screen Section",
+            lang: "apex",
+            body: `public with sharing class LoanSummaryController {
+    @AuraEnabled(cacheable=true)
+    public static LoanSummaryDTO getSummary(Id loanId) {
+        if (loanId == null) {
+            throw new AuraHandledException('Loan Id is required.');
+        }
+        LLC_BI__Loan__c loan = [
+            SELECT Id, Name, LLC_BI__Amount__c, LLC_BI__Stage__c,
+                   LLC_BI__Product_Line__c, LLC_BI__Interest_Rate__c
+            FROM LLC_BI__Loan__c
+            WHERE Id = :loanId
+            WITH SECURITY_ENFORCED
+            LIMIT 1
+        ];
+        return new LoanSummaryDTO(loan);
+    }
+
+    public class LoanSummaryDTO {
+        @AuraEnabled public String name;
+        @AuraEnabled public Decimal amount;
+        @AuraEnabled public String stage;
+        public LoanSummaryDTO(LLC_BI__Loan__c l) {
+            this.name = l.Name;
+            this.amount = l.LLC_BI__Amount__c;
+            this.stage = l.LLC_BI__Stage__c;
+        }
+    }
+}`,
+            note: "Always enforce WITH SECURITY_ENFORCED or Security.stripInaccessible() in custom LWC Apex controllers."
+          }
+        ],
+        quiz: [
+          {
+            q: "Which nFORCE object links a parent Route to its child navigation items in the left-hand sidebar?",
+            opts: ["nFORCE__Screen_Section__c", "nFORCE__Route_Group__c", "nFORCE__Section_Configuration__c", "nFORCE__View__c"],
+            ans: 1,
+            exp: "nFORCE__Route_Group__c defines parent-child Route relationships, ordering, and visibility in the nCino navigation tree."
+          }
+        ]
+      },
+      {
+        id: "catalog",
+        title: "Product Catalog, Pricing, Fees & Rates",
+        tag: "Domain · Origination",
+        why: "Product Catalog drives everything downstream in nCino: default rates, fee schedules, allowed loan stages, and Smart Checklist requirements.",
+        points: [
+          {
+            h: "3-Tier Product Catalog",
+            items: [
+              "<strong>Product Line (<code>LLC_BI__Product_Line__c</code>):</strong> Broad category (e.g., Commercial, Retail, Small Business).",
+              "<strong>Product Type (<code>LLC_BI__Product_Type__c</code>):</strong> Sub-category (e.g., Commercial Real Estate, Term Loan, Line of Credit).",
+              "<strong>Product (<code>LLC_BI__Product__c</code>):</strong> Specific bank offering (e.g., 5-Year Fixed CRE Mortgage) with <code>LLC_BI__Product_Feature__c</code> flags."
+            ]
+          },
+          {
+            h: "Pricing, Rate Structure & Fees",
+            items: [
+              "<strong>Pricing & Rates:</strong> <code>LLC_BI__Pricing_Stream__c</code> and <code>LLC_BI__Pricing_Rate_Component__c</code> support multi-stream/tiered interest rates (Fixed, Variable Index + Spread, Floor, Ceiling).",
+              "<strong>Fees:</strong> <code>LLC_BI__Fee__c</code> stores individual loan fees (Origination, Appraisal, Legal), rolled up via <code>LLC_BI__Fee_Loan_Aggregate__c</code>."
+            ]
+          }
+        ],
+        trap: "Hardcoding Product Names ('Commercial Real Estate') in Apex or Flows. Always match on Product LookupKey (LLC_BI__lookupKey__c) or Product Feature flags so Product renames don't break code.",
+        code: [
+          {
+            title: "Calculating Total Financed Fees on a Loan (Bulkified)",
+            lang: "apex",
+            body: `public static Map<Id, Decimal> getFinancedFeeTotals(Set<Id> loanIds) {
+    Map<Id, Decimal> totals = new Map<Id, Decimal>();
+    for (AggregateResult ar : [
+        SELECT LLC_BI__Loan__c loanId, SUM(LLC_BI__Amount__c) totalAmt
+        FROM LLC_BI__Fee__c
+        WHERE LLC_BI__Loan__c IN :loanIds
+          AND LLC_BI__Paid_By__c = 'Financed'
+        GROUP BY LLC_BI__Loan__c
+    ]) {
+        totals.put((Id)ar.get('loanId'), (Decimal)ar.get('totalAmt'));
+    }
+    return totals;
+}`,
+            note: "Using AggregateResult keeps SOQL and CPU usage minimal when rolling up fees."
+          }
+        ],
+        quiz: [
+          {
+            q: "What is the correct top-to-bottom hierarchy of the nCino Product Catalog?",
+            opts: [
+              "Product Type → Product Line → Product",
+              "Product Line → Product Type → Product",
+              "Product → Product Feature → Product Line",
+              "Product Package → Product Line → Product"
+            ],
+            ans: 1,
+            exp: "nCino's Product Catalog flows from Product Line → Product Type → Product."
+          }
+        ]
+      },
+      {
+        id: "docman",
+        title: "Document Manager, Smart Checklist & Credit Memo",
+        tag: "Operations · Compliance",
+        why: "Document tracking and Credit Memos are the heart of loan underwriting and closing. Developers frequently automate placeholder generation and Credit Memo exports.",
+        points: [
+          {
+            h: "Document Manager Architecture",
+            items: [
+              "<strong>Hierarchy:</strong> <code>LLC_BI__DocManager__c</code> → <code>LLC_BI__DocTab__c</code> → <code>LLC_BI__DocType__c</code> → <code>LLC_BI__DocClass__c</code>.",
+              "<strong>Templates vs Instances:</strong> <code>LLC_BI__ClosingChecklist__c</code> defines placeholder templates; <code>LLC_BI__LLC_LoanDocument__c</code> (or Account/Collateral Document) is the actual placeholder instance on a record.",
+              "<strong>Document Store:</strong> <code>LLC_BI__Document_Store__c</code> & <code>LLC_BI__Document_Store_Index__c</code> link uploaded Salesforce Files (<code>ContentVersion</code>) or external ECM (OnBase, SharePoint) to placeholders."
+            ]
+          },
+          {
+            h: "Smart Checklist & Credit Memo",
+            items: [
+              "<strong>Smart Checklist:</strong> <code>LLC_BI__Checklist__c</code> & <code>LLC_BI__Requirement__c</code> auto-generate conditions based on Contexts and Criteria.",
+              "<strong>Credit Memo:</strong> Built using nFORCE Screens/Sections; supports point-in-time <code>LLC_BI__Snapshot__c</code> records at approval."
+            ]
+          }
+        ],
+        trap: "Confusing LLC_BI__ClosingChecklist__c (the global template definition) with LLC_BI__LLC_LoanDocument__c (the actual loan-level document placeholder).",
+        code: [
+          {
+            title: "Querying Open Required Documents on a Loan",
+            lang: "apex",
+            body: `List<LLC_BI__LLC_LoanDocument__c> missingDocs = [
+    SELECT Id, Name, LLC_BI__reviewStatus__c, LLC_BI__docType__r.Name
+    FROM LLC_BI__LLC_LoanDocument__c
+    WHERE LLC_BI__Loan__c = :loanId
+      AND LLC_BI__reviewStatus__c IN ('Open', 'Rejected')
+];`,
+            note: "Use this pattern in stage-gate validation services to block Booking until all required docs are Approved."
+          }
+        ],
+        quiz: [
+          {
+            q: "Which object represents an actual document placeholder instance attached to a specific Loan?",
+            opts: ["LLC_BI__DocManager__c", "LLC_BI__ClosingChecklist__c", "LLC_BI__LLC_LoanDocument__c", "LLC_BI__DocTab__c"],
+            ans: 2,
+            exp: "LLC_BI__LLC_LoanDocument__c is the loan-level document placeholder instance."
+          }
+        ]
+      },
+      {
+        id: "apex",
+        title: "nCino Apex: BeanRegistry, UnitOfWork & Cross-Package",
+        tag: "Apex Engineering · Patterns",
+        why: "Senior nCino developers don't just write raw triggers—they integrate with nCino's BeanRegistry, ACrossPackageService, and UnitOfWork.",
+        points: [
+          {
+            h: "nFORCE.BeanRegistry & Cross-Package Services",
+            items: [
+              "<strong>BeanRegistry:</strong> Dependency injection container (<code>nFORCE.BeanRegistry.getInstance()</code>) allowing custom code to look up or override nCino services by unique name.",
+              "<strong>ACrossPackageService:</strong> Standardized service contract for calling managed package services (e.g., Loan Renewal, Auto-Spreading, Pricing) without tight coupling."
+            ]
+          },
+          {
+            h: "UnitOfWork & Trigger Governance",
+            items: [
+              "<strong>nFORCE.UnitOfWork:</strong> Batches inserts/updates/deletes in dependency order and commits them in a single transaction.",
+              "<strong>Trigger Governance:</strong> Always implement a Trigger Switch (Custom Metadata or Custom Setting) and recursion guard because <code>LLC_BI</code> triggers fire heavily on Loan/Collateral saves."
+            ]
+          }
+        ],
+        trap: "Writing a trigger on LLC_BI__Loan__c that performs unguarded DML back onto LLC_BI__Loan__c or LLC_BI__Product_Package__c, triggering an infinite cascade of managed package triggers and hitting the 101 SOQL or 10s CPU limit.",
+        code: [
+          {
+            title: "Invoking an nCino Cross-Package Service via BeanRegistry",
+            lang: "apex",
+            body: `nFORCE.ACrossPackageService service = (nFORCE.ACrossPackageService)
+    nFORCE.BeanRegistry.getInstance().getBeanByUniqueName('LLC_BI.LoanRenewalXPkg');
+
+if (service != null) {
+    service.setInputParameter('loanId', loanId);
+    service.executeService();
+    Id renewedLoanId = (Id) service.getOutputParameter('renewedLoanId');
+}`,
+            note: "Exact bean names vary by package version; check nCino Developer Documentation or query nFORCE__Bean__mdt / BeanRegistry."
+          }
+        ],
+        quiz: [
+          {
+            q: "What is the primary purpose of nFORCE.BeanRegistry?",
+            opts: [
+              "Storing UI CSS themes",
+              "Service locator / dependency injection for cross-package Apex services",
+              "Managing Salesforce User passwords",
+              "Scheduling Batch Apex jobs"
+            ],
+            ans: 1,
+            exp: "BeanRegistry acts as nCino's service locator/DI container to register and retrieve ACrossPackageService implementations."
+          }
+        ]
+      },
+      {
+        id: "nfuse",
+        title: "nFUSE Integration Architecture",
+        tag: "Integrations · Middleware",
+        why: "Banks integrate nCino with Core Banking (FIS, Fiserv, Jack Henry), Credit Bureaus, Flood, Appraisal, and DocuSign. nFUSE is the standard framework for all of them.",
+        points: [
+          {
+            h: "How nFUSE Works",
+            items: [
+              "<strong>Standardized Flow:</strong> UI / Apex Trigger → <code>nFUSE.SendService</code> → <code>nFUSE.AMiddlewareMessage</code> → External Middleware / Core → Callback / Polling → <code>nFUSE__Transaction_Log__c</code>.",
+              "<strong>Plugin Configuration:</strong> Endpoints, timeouts, and provider-specific properties live in <code>nFUSE__Plugin_Configuration__c</code> + Salesforce Named Credentials.",
+              "<strong>Transaction Logging:</strong> Every outbound/inbound callout writes an <code>nFUSE__Transaction_Log__c</code> (tracks External Id, Status, Request/Response payload, Errors)."
+            ]
+          },
+          {
+            h: "Sync vs. Async in nFUSE",
+            items: [
+              "Use <strong>Continuation</strong> or <strong>LWC async calls</strong> for real-time Credit Pulls.",
+              "Use <strong>Queueable / Platform Events</strong> for Core Banking Booking so UI doesn't time out."
+            ]
+          }
+        ],
+        trap: "Writing raw Http().send() callouts with hardcoded URLs instead of extending nFUSE.SendService and logging to nFUSE__Transaction_Log__c.",
+        code: [
+          {
+            title: "Querying Failed nFUSE Transactions for Monitoring",
+            lang: "apex",
+            body: `List<nFUSE__Transaction_Log__c> failedTxns = [
+    SELECT Id, Name, nFUSE__App_Plugin__c, nFUSE__Transaction_Status__c,
+           nFUSE__Transaction_Detail__c, CreatedDate
+    FROM nFUSE__Transaction_Log__c
+    WHERE nFUSE__Transaction_Status__c = 'Error'
+      AND CreatedDate = TODAY
+    ORDER BY CreatedDate DESC
+    LIMIT 50
+];`,
+            note: "In interviews, always mention nFUSE__Transaction_Log__c as your first stop when debugging failed Core or Credit Bureau integrations."
+          }
+        ],
+        quiz: [
+          {
+            q: "Which object in nCino tracks the status, external ID, and error details of an nFUSE integration call?",
+            opts: ["nFORCE__Route__c", "nFUSE__Transaction_Log__c", "LLC_BI__Snapshot__c", "AsyncApexJob"],
+            ans: 1,
+            exp: "nFUSE__Transaction_Log__c records the lifecycle and status of every nFUSE integration transaction."
+          }
+        ]
+      },
+      {
+        id: "workflow",
+        title: "Workflow, Stages, Approvals & Automation",
+        tag: "Process · Logic",
+        why: "Understanding when to use nCino Stage Configs, Salesforce Flow, Approval Processes, or Apex is a classic senior architect question.",
+        points: [
+          {
+            h: "Stages, Statuses & Approvals",
+            items: [
+              "<strong>Stage/Status Governance:</strong> Controlled by <code>LLC_BI__Product_State_Config__c</code> and Validation Rules. Never bypass stage-gate checks casually.",
+              "<strong>Approvals:</strong> Standard Salesforce Approval Processes on <code>LLC_BI__Loan__c</code> or <code>LLC_BI__Product_Package__c</code>, often paired with nCino Credit Memo Snapshots and email/chatter notifications."
+            ]
+          },
+          {
+            h: "Flow vs. Apex in nCino",
+            items: [
+              "Use <strong>Before-Save Record-Triggered Flow</strong> for fast same-record field defaulting on custom fields.",
+              "Use <strong>Apex</strong> for complex cross-object rollups (e.g., Legal Entities + Collateral + Covenants), <code>nFUSE</code> callouts, and <code>BeanRegistry</code> services."
+            ]
+          }
+        ],
+        trap: "Putting heavy After-Save Flows with multiple Get Records & Updates on LLC_BI__Loan__c—combined with nCino's managed package triggers, this frequently causes CPU Time Limit Exceeded.",
+        code: [
+          {
+            title: "Bulkified Trigger Handler Pattern with Recursion & Bypass Guard",
+            lang: "apex",
+            body: `public class LoanTriggerHandler {
+    private static Boolean isExecuting = false;
+
+    public static void handleAfterUpdate(List<LLC_BI__Loan__c> newList, Map<Id, LLC_BI__Loan__c> oldMap) {
+        if (isExecuting || Bypass_Config__mdt.getInstance('Loan_Trigger')?.Is_Bypassed__c == true) {
+            return;
+        }
+        isExecuting = true;
+        try {
+            Set<Id> bookedLoanIds = new Set<Id>();
+            for (LLC_BI__Loan__c loan : newList) {
+                LLC_BI__Loan__c oldLoan = oldMap.get(loan.Id);
+                if (loan.LLC_BI__Stage__c == 'Booked' && oldLoan.LLC_BI__Stage__c != 'Booked') {
+                    bookedLoanIds.add(loan.Id);
+                }
+            }
+            if (!bookedLoanIds.isEmpty()) {
+                System.enqueueJob(new CoreBookingQueueable(bookedLoanIds));
+            }
+        } finally {
+            isExecuting = false;
+        }
+    }
+}`,
+            note: "Offloading Core Booking to a Queueable keeps the interactive save transaction fast and under CPU limits."
+          }
+        ],
+        quiz: [
+          {
+            q: "Why should heavy cross-object automation on LLC_BI__Loan__c be offloaded to Queueable or Platform Events?",
+            opts: [
+              "Flows cannot read LLC_BI__Loan__c",
+              "nCino managed package triggers already consume significant SOQL and CPU time in the synchronous transaction",
+              "Apex triggers do not fire on managed objects",
+              "Queueable bypasses all sharing rules automatically"
+            ],
+            ans: 1,
+            exp: "Managed package triggers on LLC_BI__Loan__c use substantial SOQL/CPU budget; async offloading prevents governor limit exceptions."
+          }
+        ]
+      },
+      {
+        id: "deploy",
+        title: "Security, Sharing & Relational Data Deployment",
+        tag: "DevOps · Security",
+        why: "This is the #1 differentiator in nCino interviews: nCino configuration is stored in sObject RECORDS, not XML metadata!",
+        points: [
+          {
+            h: "Security & Sharing",
+            items: [
+              "<strong>OWD:</strong> Typically <strong>Private</strong> on Account, Loan, Product Package, and Collateral.",
+              "<strong>Access Granting:</strong> Role Hierarchy, Sharing Rules, <code>LLC_BI__Loan_Team__c</code>, and Apex Managed Sharing.",
+              "<strong>Permissions:</strong> Managed Permission Sets + Custom Permission Sets + <code>nFORCE__Role__c</code>."
+            ]
+          },
+          {
+            h: "Deploying nCino Configuration (CI/CD)",
+            items: [
+              "Routes, Screens, Screen Sections, Product Catalog, DocTypes, and Checklists are <strong>data records</strong>.",
+              "Every record uses a unique External ID: <code>nFORCE__lookupKey__c</code> or <code>LLC_BI__lookupKey__c</code>.",
+              "<strong>Tools:</strong> nCino Release Management, Copado Data Deploy, Gearset Data Loader, or <strong>SFDMU</strong> (SFDX Data Move Utility) to upsert relational hierarchies without breaking parent-child lookups."
+            ]
+          }
+        ],
+        trap: "Answering 'I deploy new nCino Screens and Products using Change Sets or SFDX force:source:deploy.' Metadata API does NOT deploy sObject records!",
+        code: [
+          {
+            title: "SFDMU export.json Snippet for Migrating nFORCE Routes & Screens",
+            lang: "json",
+            body: `{
+  "objects": [
+    {
+      "query": "SELECT Name, nFORCE__lookupKey__c FROM nFORCE__Screen__c",
+      "operation": "Upsert",
+      "externalId": "nFORCE__lookupKey__c"
+    },
+    {
+      "query": "SELECT Name, nFORCE__App__c, nFORCE__Screen__c, nFORCE__lookupKey__c FROM nFORCE__Route__c",
+      "operation": "Upsert",
+      "externalId": "nFORCE__lookupKey__c"
+    }
+  ]
+}`,
+            note: "Upserting in parent-to-child order using lookupKey__c preserves relationships across Sandboxes and Production."
+          }
+        ],
+        quiz: [
+          {
+            q: "Which field is used as the External ID to upsert nCino Routes, Screens, and Products across environments?",
+            opts: ["External_Id__c", "nFORCE__lookupKey__c / LLC_BI__lookupKey__c", "Salesforce Record Id", "DeveloperName"],
+            ans: 1,
+            exp: "nCino uses lookupKey__c fields as External IDs so relational configuration data can be upserted across orgs."
+          }
+        ]
+      },
+      {
+        id: "testing",
+        title: "Performance, Governor Limits & Unit Testing",
+        tag: "Quality · Troubleshooting",
+        why: "Testing in an nCino org requires creating valid Product Catalog + Account + Loan prerequisites without hitting SOQL limits in test setup.",
+        points: [
+          {
+            h: "Apex Unit Testing in nCino",
+            items: [
+              "Use <code>@TestSetup</code> to build Product Line → Product Type → Product → Account → Loan once per test class.",
+              "Never use <code>SeeAllData=true</code>; always use <code>Test.startTest()</code> / <code>Test.stopTest()</code> to reset governor limits.",
+              "Mock <code>nFUSE</code> callouts using <code>HttpCalloutMock</code> or nCino's test service utilities."
+            ]
+          },
+          {
+            h: "Troubleshooting Managed Packages",
+            items: [
+              "Managed package internals are obfuscated in Debug Logs, so inspect <strong>entry/exit points</strong>, Validation Rule failures, <code>nFUSE__Transaction_Log__c</code>, and <code>nFORCE__Log__c</code>.",
+              "Use <code>Limits.getQueries()</code> and <code>Limits.getCpuTime()</code> in test assertions to catch regressions early."
+            ]
+          }
+        ],
+        trap: "Inserting 200 Loans in a test without a TestSetup Product Catalog or without Test.startTest(), causing the test itself to fail with Too many SOQL queries: 101.",
+        code: [
+          {
+            title: "Clean @TestSetup Factory for nCino Loan Unit Tests",
+            lang: "apex",
+            body: `@IsTest
+private class LoanTriggerHandlerTest {
+    @TestSetup
+    static void setupData() {
+        LLC_BI__Product_Line__c pl = new LLC_BI__Product_Line__c(Name = 'Commercial', LLC_BI__lookupKey__c = 'PL_COMM');
+        insert pl;
+        LLC_BI__Product_Type__c pt = new LLC_BI__Product_Type__c(Name = 'Term', LLC_BI__Product_Line__c = pl.Id, LLC_BI__lookupKey__c = 'PT_TERM');
+        insert pt;
+        LLC_BI__Product__c prod = new LLC_BI__Product__c(Name = 'CRE Term', LLC_BI__Product_Type__c = pt.Id, LLC_BI__lookupKey__c = 'P_CRE');
+        insert prod;
+
+        Account acc = new Account(Name = 'Acme Holdings LLC');
+        insert acc;
+
+        LLC_BI__Loan__c loan = new LLC_BI__Loan__c(
+            Name = 'Acme CRE Loan',
+            LLC_BI__Account__c = acc.Id,
+            LLC_BI__Product_Reference__c = prod.Id,
+            LLC_BI__Amount__c = 500000,
+            LLC_BI__Stage__c = 'Qualification'
+        );
+        insert loan;
+    }
+
+    @IsTest
+    static void testStageTransitionToBooked() {
+        LLC_BI__Loan__c loan = [SELECT Id, LLC_BI__Stage__c FROM LLC_BI__Loan__c LIMIT 1];
+        Test.startTest();
+        loan.LLC_BI__Stage__c = 'Booked';
+        update loan;
+        Test.stopTest();
+
+        System.assertEquals('Booked', [SELECT LLC_BI__Stage__c FROM LLC_BI__Loan__c WHERE Id = :loan.Id].LLC_BI__Stage__c);
+    }
+}`,
+            note: "Building the Product Catalog in @TestSetup ensures all Product-driven nCino triggers/flows have valid references."
+          }
+        ],
+        quiz: [
+          {
+            q: "Why should @TestSetup be used when writing Apex tests for LLC_BI__Loan__c?",
+            opts: [
+              "To bypass Apex code coverage requirements",
+              "To build the required Product Catalog, Account, and Loan hierarchy once without exhausting SOQL/CPU limits in each test method",
+              "To enable SeeAllData=true automatically",
+              "To deploy data to Production"
+            ],
+            ans: 1,
+            exp: "@TestSetup runs once per test class, conserving SOQL and CPU limits when setting up nCino's prerequisite records."
+          }
+        ]
+      }
+    ];
+
+    const CARDS = [
+      ["Namespace", "What does the LLC_BI namespace own?", "Core Loan Lifecycle objects: Loans, Product Packages, Collateral, Covenants, Fees, Deposits, and Document Manager."],
+      ["Namespace", "What does the nFORCE namespace own?", "nCino's UI & application framework: Routes, Screens, Screen Sections, BeanRegistry, UnitOfWork, and ACrossPackageService."],
+      ["Namespace", "What does the nFUSE namespace own?", "Integration middleware framework: SendService, Plugin Configurations, and nFUSE__Transaction_Log__c."],
+      ["Data Model", "What is LLC_BI__Product_Package__c?", "The top-level commercial deal container aggregating multiple Loans (facilities), Credit Memo, and approvals."],
+      ["Data Model", "Difference between Loan.LLC_BI__Account__c and LLC_BI__Legal_Entities__c?", "LLC_BI__Account__c is the primary borrower lookup; LLC_BI__Legal_Entities__c models ALL borrowers, co-borrowers, guarantors, and ownership %."],
+      ["Data Model", "What is LLC_BI__Loan_Collateral2__c?", "Junction object linking LLC_BI__Loan__c to LLC_BI__Collateral__c, storing Lien Position and Pledge Amount."],
+      ["Data Model", "How are Covenants modeled in nCino?", "LLC_BI__Covenant2__c (rule) → LLC_BI__Covenant_Compliance2__c (periodic checks) → LLC_BI__Loan_Covenant__c (junction to Loan)."],
+      ["UI Framework", "Trace the nFORCE UI rendering chain.", "nFORCE__Route_Group__c → nFORCE__Route__c → nFORCE__Screen__c → nFORCE__Screen_Section__c → nFORCE__Section_Configuration__c (Field Set / LWC)."],
+      ["UI Framework", "Why don't standard Page Layouts control the nCino Loan UI?", "nCino renders its workspace via nFORCE Routes, Screens, and Field Sets rather than standard Salesforce Page Layouts."],
+      ["Product Catalog", "What is the 3-tier Product Catalog hierarchy?", "LLC_BI__Product_Line__c → LLC_BI__Product_Type__c → LLC_BI__Product__c."],
+      ["Doc Manager", "Difference between ClosingChecklist__c and LLC_LoanDocument__c?", "ClosingChecklist__c is the template definition; LLC_LoanDocument__c is the actual placeholder instance on a specific Loan."],
+      ["Doc Manager", "What are the 4 levels of Document Manager config?", "DocManager → DocTab → DocType → DocClass."],
+      ["Apex", "What is nFORCE.BeanRegistry?", "nCino's service locator / dependency injection container for retrieving and overriding ACrossPackageService implementations."],
+      ["Apex", "Why use nFORCE.UnitOfWork?", "Batches DML operations across related objects in dependency order within a single transaction."],
+      ["Integration", "Where do you debug failed Core Banking or Credit Bureau callouts?", "nFUSE__Transaction_Log__c (status, external ID, error details) and Named Credentials / Plugin Configurations."],
+      ["DevOps", "Why can't Change Sets deploy nCino Routes or Products?", "Because Routes, Screens, Products, and DocTypes are sObject DATA records, not Salesforce XML Metadata."],
+      ["DevOps", "What is lookupKey__c used for?", "Unique External ID (nFORCE__lookupKey__c / LLC_BI__lookupKey__c) used by SFDMU/Copado/Release Mgmt to upsert relational config data across orgs."],
+      ["Performance", "Why do synchronous Loan triggers easily hit CPU/SOQL limits?", "Managed package LLC_BI triggers already consume significant SOQL & CPU; heavy custom logic should be bulkified or offloaded to Queueable/Platform Events."],
+      ["Security", "What is the typical OWD for Loan and Product Package?", "Private, with access granted via Role Hierarchy, Sharing Rules, LLC_BI__Loan_Team__c, or Apex Managed Sharing."],
+      ["Testing", "Best practice for nCino Apex Unit Tests?", "Build Product Catalog + Account + Loan in @TestSetup, avoid SeeAllData=true, and wrap test execution in Test.startTest()/stopTest()."]
+    ];
+
+    const SCEN = [
+      {
+        lvl: "Senior · Architecture & UI",
+        q: "A bank wants to add a new 'Environmental Risk' tab to the Commercial Loan UI that only appears when Loan Amount > $1M and Product Line is 'Commercial Real Estate'. It needs 6 custom fields and a custom LWC risk calculator. How do you design and deploy this?",
+        a: [
+          "Create the 6 custom fields on LLC_BI__Loan__c and group them into a Field Set.",
+          "Create an nFORCE__Screen__c, two nFORCE__Screen_Section__c records (one for the Field Set via Section Configuration, one for the custom LWC), and an nFORCE__Route__c linked via nFORCE__Route_Group__c to the Loan parent route.",
+          "Attach an nFORCE__Business_Rule__c (conditional rendering criteria) on the Route/Route Group checking LLC_BI__Amount__c > 1000000 AND LLC_BI__Product_Line__c = 'Commercial Real Estate'.",
+          "Deploy XML metadata (fields, Field Set, LWC, Apex) via SFDX/Git, and deploy the nFORCE Route/Screen/Rule records via SFDMU/Copado using nFORCE__lookupKey__c."
+        ],
+        checklist: [
+          "Mentioned Field Set + nFORCE Screen/Route (not Page Layout)",
+          "Used nFORCE Business Rule for conditional rendering",
+          "Separated Metadata deployment (SFDX) from Data deployment (lookupKey__c + SFDMU/Copado)"
+        ]
+      },
+      {
+        lvl: "Senior · Integration (nFUSE)",
+        q: "When a Loan moves to Stage 'Booked', the bank must send the Loan, Borrowers, Guarantors, and Collateral to their Core Banking system (FIS) and store the returned Core Account Number on LLC_BI__Loan__c. How do you architect this reliably?",
+        a: [
+          "Avoid synchronous callouts in a trigger. In LoanTriggerHandler (with recursion + bypass guard), detect Stage transition to 'Booked' and enqueue a Queueable or publish a Platform Event.",
+          "Implement the integration using nFUSE.SendService / nFUSE.AMiddlewareMessage with Named Credentials and nFUSE__Plugin_Configuration__c.",
+          "Query full context: Loan + LLC_BI__Legal_Entities__r + LLC_BI__Loan_Collateral__r.",
+          "Log every attempt in nFUSE__Transaction_Log__c. On success, update LLC_BI__Loan__c.LLC_BI__lookupKey__c / Core Account Number; on error, alert operations and support retry."
+        ],
+        checklist: [
+          "Used Async (Queueable / Platform Event) instead of sync trigger callout",
+          "Included Legal Entities & Collateral, not just Loan.Account",
+          "Leveraged nFUSE__Transaction_Log__c and Named Credentials"
+        ]
+      },
+      {
+        lvl: "Mid/Senior · Governor Limits",
+        q: "Users are hitting 'Apex CPU time limit exceeded' and 'Too many SOQL queries: 101' when saving a Loan during Underwriting. How do you diagnose and fix it?",
+        a: [
+          "Capture a Debug Log for the user and profile cumulative SOQL/CPU across managed package (LLC_BI) and custom triggers/flows.",
+          "Check for trigger recursion (custom trigger updating Loan/Product Package again without a static guard).",
+          "Audit After-Save Record-Triggered Flows on LLC_BI__Loan__c doing Get Records/Update Records; consolidate into Before-Save Flow or single bulkified Apex TriggerHandler.",
+          "Offload non-immediate work (notifications, external syncs, heavy rollups) to Queueable Apex."
+        ],
+        checklist: [
+          "Profiled both managed package + custom automation",
+          "Checked for recursion guards & static caching",
+          "Consolidated Flows / moved heavy work async"
+        ]
+      },
+      {
+        lvl: "Senior · Data Model & Security",
+        q: "A Relationship Manager should only see Loans they own or are on the Loan Team for, EXCEPT Credit Analysts who need Read access to all Commercial Loans in their region. How do you configure this?",
+        a: [
+          "Set OWD for LLC_BI__Loan__c (and Product Package / Account) to Private.",
+          "Use LLC_BI__Loan_Team__c (or Apex Managed Sharing) to grant access to deal team members.",
+          "Use Criteria-Based Sharing Rules (or Territory/Role Hierarchy) to grant Read access to Credit Analysts for Commercial Product Line loans in their region.",
+          "Control field-level and object-level CRUD via Permission Sets."
+        ],
+        checklist: [
+          "Set OWD to Private",
+          "Mentioned Loan Team / Sharing Rules",
+          "Distinguished Sharing (record access) from Permission Sets (object/FLS)"
+        ]
+      }
+    ];
+
+    const PLAN = [
+      { d: "Day 1", h: "Platform & Data Model", items: ["Review LLC_BI vs nFORCE vs nFUSE namespaces", "Master Loan, Product Package, Legal Entities, Collateral2", "Complete Modules 1 & 2 quizzes"] },
+      { d: "Day 2", h: "nFORCE UI & Field Sets", items: ["Trace Route Group → Route → Screen → Section", "Practice building an LWC with @AuraEnabled + WITH SECURITY_ENFORCED", "Complete Module 3"] },
+      { d: "Day 3", h: "Catalog, Pricing & DocMan", items: ["Review Product Line/Type/Product & Pricing Streams", "Memorize DocManager → DocTab → DocType → DocClass", "Complete Modules 4 & 5"] },
+      { d: "Day 4", h: "nCino Apex & BeanRegistry", items: ["Study BeanRegistry & ACrossPackageService", "Write a bulkified TriggerHandler with recursion & bypass guard", "Complete Module 6"] },
+      { d: "Day 5", h: "nFUSE & Automation", items: ["Study nFUSE.SendService & Transaction_Log__c", "Compare Before-Save Flow vs Queueable Apex", "Complete Modules 7 & 8"] },
+      { d: "Day 6", h: "DevOps, Security & Testing", items: ["Practice SFDMU export.json with lookupKey__c", "Write an @TestSetup factory for Product Catalog + Loan", "Complete Modules 9 & 10"] },
+      { d: "Day 7", h: "Mock Interview & Review", items: ["Run all 4 Interview Scenarios with the 5-min timer", "Shuffle and clear all 20 3D Flashcards", "Review Starred modules & Cheat Sheet"] }
+    ];
+
+    const CHEAT = [
+      {
+        h: "Core LLC_BI Objects",
+        rows: [
+          ["LLC_BI__Product_Package__c", "Top-level commercial deal container"],
+          ["LLC_BI__Loan__c", "Credit facility (supports Parent_Loan__c)"],
+          ["LLC_BI__Legal_Entities__c", "Borrowers, Guarantors, Ownership %"],
+          ["LLC_BI__Loan_Collateral2__c", "Loan ↔ Collateral junction (Lien, Pledge)"],
+          ["LLC_BI__Covenant2__c", "Covenant definition & compliance rules"],
+          ["LLC_BI__LLC_LoanDocument__c", "Loan-level document placeholder instance"]
+        ]
+      },
+      {
+        h: "nFORCE UI & Framework",
+        rows: [
+          ["nFORCE__Route_Group__c", "Parent-child navigation tree"],
+          ["nFORCE__Route__c", "URL slug (App__c) + target Screen__c"],
+          ["nFORCE__Screen_Section__c", "Section backed by Field Set / LWC / VF"],
+          ["nFORCE.BeanRegistry", "Service locator / DI for XPkg services"],
+          ["nFORCE.UnitOfWork", "Bulkified transactional DML manager"]
+        ]
+      },
+      {
+        h: "nFUSE & Deployment",
+        rows: [
+          ["nFUSE__Transaction_Log__c", "Integration audit, status & error payload"],
+          ["nFUSE.SendService", "Standard outbound callout orchestrator"],
+          ["nFORCE__lookupKey__c", "External ID for UI config data migration"],
+          ["LLC_BI__lookupKey__c", "External ID for Product/DocMan migration"],
+          ["SFDMU / Copado / nCino RM", "Relational data deployment tools"]
+        ]
+      }
+    ];
+
+    // State
+    const LS_KEY = "ncino_prep_v1";
+    let state = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    state.done = state.done || {};
+    state.answers = state.answers || {};
+    state.starred = state.starred || {};
+    state.scen_notes = state.scen_notes || {};
+    state.plan = state.plan || {};
+    state.theme = state.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    let activeModIdx = 0;
+    let activeSubtab = "learn";
+    let cardOrder = CARDS.map((_, i) => i);
+    let cardPos = 0;
+    let timerSec = 300;
+    let timerId = null;
+
+    function saveState() {
+      localStorage.setItem(LS_KEY, JSON.stringify(state));
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btnTheme").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const doneCount = MODULES.filter(m => state.done[m.id]).length;
+      document.getElementById("progressLabel").textContent = `${doneCount} / ${total} modules completed`;
+      document.getElementById("progressFill").style.width = `${Math.round((doneCount / total) * 100)}%`;
+    }
+
+    function renderRail() {
+      const rail = document.getElementById("moduleRail");
+      rail.innerHTML = `<div class="rail-title">10 Core Modules</div>` + MODULES.map((m, i) => `
+        <button class="rail-item ${i === activeModIdx ? "active" : ""}" data-idx="${i}" type="button">
+          <span><span class="rail-num">${String(i + 1).padStart(2, "0")}</span>${m.title}</span>
+          <span class="rail-check">${state.done[m.id] ? "✓" : ""}</span>
+        </button>
+      `).join("");
+      rail.querySelectorAll(".rail-item").forEach(btn => {
+        btn.onclick = () => {
+          activeModIdx = Number(btn.dataset.idx);
+          activeSubtab = "learn";
+          renderRail();
+          renderMod();
+        };
+      });
+    }
+
+    function renderMod() {
+      const m = MODULES[activeModIdx];
+      const main = document.getElementById("moduleMain");
+      const isDone = !!state.done[m.id];
+      const isStar = !!state.starred[m.id];
+
+      let bodyHtml = "";
+      if (activeSubtab === "learn") {
+        bodyHtml = m.points.map(p => `
+          <div class="point-box">
+            <h3>${p.h}</h3>
+            ${p.items ? `<ul>${p.items.map(it => `<li>${it}</li>`).join("")}</ul>` : ""}
+            ${p.table ? `
+              <table class="cmp">
+                <thead><tr>${p.table.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                <tbody>${p.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            ` : ""}
+          </div>
+        `).join("") + `
+          <div class="trap-box">
+            <span class="trap-title">⚠ Interview Trap</span>
+            ${m.trap}
+          </div>
+        `;
+      } else if (activeSubtab === "code") {
+        bodyHtml = m.code.map((c, ci) => `
+          <div class="code-card">
+            <div class="code-head">
+              <span>${c.title} <span class="mono" style="color:var(--muted);font-size:0.75rem;">(${c.lang})</span></span>
+              <button class="btn copy-btn" data-ci="${ci}" type="button">Copy Code</button>
+            </div>
+            <pre class="code-body"><code>${escapeHtml(c.body)}</code></pre>
+            <div class="code-note">${c.note}</div>
+          </div>
+        `).join("");
+      } else if (activeSubtab === "quiz") {
+        bodyHtml = m.quiz.map((q, qi) => {
+          const ansKey = `${m.id}_${qi}`;
+          const chosen = state.answers[ansKey];
+          return `
+            <div class="quiz-q">
+              <h4>Q${qi + 1}. ${q.q}</h4>
+              ${q.opts.map((opt, oi) => {
+                let cls = "quiz-opt";
+                if (chosen !== undefined) {
+                  if (oi === q.ans) cls += " right";
+                  else if (oi === chosen) cls += " wrong";
+                }
+                return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}" type="button">${opt}</button>`;
+              }).join("")}
+              ${chosen !== undefined ? `<div class="quiz-exp"><strong>Explanation:</strong> ${q.exp}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      main.innerHTML = `
+        <div class="mod-header">
+          <div>
+            <div class="mod-tag">${m.tag}</div>
+            <h2>${m.title}</h2>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn" id="btnStarMod" type="button">${isStar ? "★ Starred" : "☆ Star"}</button>
+            <button class="btn ${isDone ? "btn-primary" : ""}" id="btnDoneMod" type="button">${isDone ? "✓ Completed" : "Mark Complete"}</button>
+          </div>
+        </div>
+        <div class="mod-why"><strong>Why Interviewers Ask This:</strong> ${m.why}</div>
+        <div class="subtabs">
+          <button class="subtab ${activeSubtab === "learn" ? "active" : ""}" data-tab="learn" type="button">Learn</button>
+          <button class="subtab ${activeSubtab === "code" ? "active" : ""}" data-tab="code" type="button">Code</button>
+          <button class="subtab ${activeSubtab === "quiz" ? "active" : ""}" data-tab="quiz" type="button">Quiz (${m.quiz.length})</button>
+        </div>
+        ${bodyHtml}
+      `;
+
+      main.querySelectorAll(".subtab").forEach(b => {
+        b.onclick = () => { activeSubtab = b.dataset.tab; renderMod(); };
+      });
+
+      document.getElementById("btnDoneMod").onclick = () => {
+        state.done[m.id] = !state.done[m.id];
+        saveState();
+        updateProgress();
+        renderRail();
+        renderMod();
+      };
+
+      document.getElementById("btnStarMod").onclick = () => {
+        state.starred[m.id] = !state.starred[m.id];
+        saveState();
+        renderMod();
+      };
+
+      main.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.onclick = () => {
+          const codeText = m.code[Number(btn.dataset.ci)].body;
+          navigator.clipboard?.writeText(codeText);
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy Code"), 1200);
+        };
+      });
+
+      main.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.onclick = () => {
+          const qi = Number(btn.dataset.qi);
+          const oi = Number(btn.dataset.oi);
+          state.answers[`${m.id}_${qi}`] = oi;
+          saveState();
+          renderMod();
+        };
+      });
+    }
+
+    function showCard() {
+      const idx = cardOrder[cardPos];
+      const [tag, q, a] = CARDS[idx];
+      document.getElementById("fcCard").classList.remove("flipped");
+      document.getElementById("fcTagFront").textContent = tag;
+      document.getElementById("fcTagBack").textContent = `${tag} · Answer`;
+      document.getElementById("fcQ").textContent = q;
+      document.getElementById("fcA").textContent = a;
+      document.getElementById("fcCounter").textContent = `${cardPos + 1} / ${cardOrder.length}`;
+    }
+
+    function renderScenarios() {
+      const list = document.getElementById("scenariosList");
+      list.innerHTML = SCEN.map((s, i) => `
+        <div class="scen-card">
+          <span class="scen-lvl">${s.lvl}</span>
+          <h3 style="font-size:1.1rem;">Scenario ${i + 1}: ${s.q}</h3>
+          <textarea class="scratch" data-si="${i}" placeholder="Jot your architecture notes here (auto-saved)...">${escapeHtml(state.scen_notes[i] || "")}</textarea>
+          <details class="model-ans">
+            <summary>Model Senior Answer & Self-Check</summary>
+            <ul style="margin-top:0.6rem;">${s.a.map(pt => `<li>${pt}</li>`).join("")}</ul>
+            <div style="margin-top:0.75rem;padding-top:0.6rem;border-top:1px solid var(--border);font-size:0.86rem;">
+              <strong>Key Hit Points:</strong>
+              <ul>${s.checklist.map(c => `<li>✓ ${c}</li>`).join("")}</ul>
+            </div>
+          </details>
+        </div>
+      `).join("");
+      list.querySelectorAll("textarea.scratch").forEach(ta => {
+        ta.oninput = () => {
+          state.scen_notes[ta.dataset.si] = ta.value;
+          saveState();
+        };
+      });
+    }
+
+    function renderPlan() {
+      document.getElementById("planGrid").innerHTML = PLAN.map((day, di) => `
+        <div class="plan-day">
+          <span class="eyebrow">${day.d}</span>
+          <h3 style="margin-bottom:0.75rem;">${day.h}</h3>
+          ${day.items.map((it, ii) => {
+            const k = `${di}_${ii}`;
+            return `
+              <label class="plan-check">
+                <input type="checkbox" data-k="${k}" ${state.plan[k] ? "checked" : ""} />
+                <span>${it}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+      document.querySelectorAll("#planGrid input[type=checkbox]").forEach(cb => {
+        cb.onchange = () => {
+          state.plan[cb.dataset.k] = cb.checked;
+          saveState();
+        };
+      });
+    }
+
+    function renderCheat() {
+      document.getElementById("cheatGrid").innerHTML = CHEAT.map(box => `
+        <div class="cheat-box">
+          <h3>${box.h}</h3>
+          <dl class="cheat-dl">
+            ${box.rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}
+          </dl>
+        </div>
+      `).join("");
+    }
+
+    function renderStarred() {
+      const starredMods = MODULES.filter(m => state.starred[m.id]);
+      const el = document.getElementById("starredList");
+      if (!starredMods.length) {
+        el.innerHTML = `<h3>No Starred Modules Yet</h3><p style="color:var(--muted);">Click <strong>☆ Star</strong> inside any module to bookmark it for rapid final-day review.</p>`;
+        return;
+      }
+      el.innerHTML = `<h3>Starred Modules (${starredMods.length})</h3>` + starredMods.map(m => `
+        <div class="point-box" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+          <div>
+            <strong>${m.title}</strong>
+            <div style="font-size:0.85rem;color:var(--muted);">${m.trap}</div>
+          </div>
+          <button class="btn open-mod" data-id="${m.id}" type="button">Open</button>
+        </div>
+      `).join("");
+      el.querySelectorAll(".open-mod").forEach(b => {
+        b.onclick = () => {
+          activeModIdx = MODULES.findIndex(m => m.id === b.dataset.id);
+          switchView("modules");
+        };
+      });
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.view === name));
+      ["modules", "flashcards", "scenarios", "plan", "cheat", "starred"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== name);
+      });
+      if (name === "starred") renderStarred();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    // Search Modal
+    const modal = document.getElementById("searchModal");
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+
+    function openSearch() {
+      modal.classList.add("open");
+      searchInput.value = "";
+      runSearch("");
+      setTimeout(() => searchInput.focus(), 30);
+    }
+
+    function closeSearch() {
+      modal.classList.remove("open");
+    }
+
+    function runSearch(q) {
+      const term = q.trim().toLowerCase();
+      const hits = [];
+      MODULES.forEach((m, idx) => {
+        const blob = [m.title, m.tag, m.why, m.trap, JSON.stringify(m.points), JSON.stringify(m.code)].join(" ").toLowerCase();
+        if (!term || blob.includes(term)) {
+          hits.push({ type: "Module", title: m.title, sub: m.trap, idx });
+        }
+      });
+      CARDS.forEach(([tag, cq, ca]) => {
+        if (term && (cq + " " + ca + " " + tag).toLowerCase().includes(term)) {
+          hits.push({ type: "Flashcard", title: cq, sub: ca, view: "flashcards" });
+        }
+      });
+      searchResults.innerHTML = hits.length
+        ? hits.slice(0, 15).map((h, i) => `
+            <div class="search-hit" data-hi="${i}">
+              <div class="mono" style="font-size:0.72rem;color:var(--accent);">${h.type}</div>
+              <strong>${escapeHtml(h.title)}</strong>
+              <div style="font-size:0.84rem;color:var(--muted);">${escapeHtml(h.sub.slice(0, 140))}</div>
+            </div>
+          `).join("")
+        : `<p style="color:var(--muted);">No matches found.</p>`;
+
+      searchResults.querySelectorAll(".search-hit").forEach(el => {
+        el.onclick = () => {
+          const hit = hits[Number(el.dataset.hi)];
+          closeSearch();
+          if (hit.idx !== undefined) {
+            activeModIdx = hit.idx;
+            activeSubtab = "learn";
+            switchView("modules");
+            renderRail();
+            renderMod();
+          } else if (hit.view) {
+            switchView(hit.view);
+          }
+        };
+      });
+    }
+
+    // Event Bindings
+    document.getElementById("viewPills").onclick = e => {
+      const btn = e.target.closest(".pill");
+      if (btn) switchView(btn.dataset.view);
+    };
+
+    document.getElementById("btnTheme").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    };
+    document.getElementById("btnPrint").onclick = () => window.print();
+    document.getElementById("btnSearch").onclick = openSearch;
+    document.getElementById("searchClose").onclick = closeSearch;
+    modal.onclick = e => { if (e.target === modal) closeSearch(); };
+    searchInput.oninput = e => runSearch(e.target.value);
+
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === "Escape") {
+        closeSearch();
+      } else if (!document.getElementById("view-flashcards").classList.contains("hidden")) {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          document.getElementById("fcCard").classList.toggle("flipped");
+        } else if (e.key === "ArrowRight") {
+          cardPos = (cardPos + 1) % cardOrder.length;
+          showCard();
+        } else if (e.key === "ArrowLeft") {
+          cardPos = (cardPos - 1 + cardOrder.length) % cardOrder.length;
+          showCard();
+        }
+      }
+    });
+
+    document.getElementById("fcStage").onclick = () => document.getElementById("fcCard").classList.toggle("flipped");
+    document.getElementById("fcNext").onclick = () => { cardPos = (cardPos + 1) % cardOrder.length; showCard(); };
+    document.getElementById("fcPrev").onclick = () => { cardPos = (cardPos - 1 + cardOrder.length) % cardOrder.length; showCard(); };
+    document.getElementById("fcShuffle").onclick = () => {
+      cardOrder.sort(() => Math.random() - 0.5);
+      cardPos = 0;
+      showCard();
+    };
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+      const s = String(timerSec % 60).padStart(2, "0");
+      document.getElementById("timerClock").textContent = `${m}:${s}`;
+    }
+
+    document.getElementById("timerStart").onclick = () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        document.getElementById("timerStart").textContent = "Resume";
+      } else {
+        document.getElementById("timerStart").textContent = "Pause";
+        timerId = setInterval(() => {
+          if (timerSec > 0) { timerSec--; renderTimer(); }
+          else { clearInterval(timerId); timerId = null; }
+        }, 1000);
+      }
+    };
+
+    document.getElementById("timerReset").onclick = () => {
+      clearInterval(timerId);
+      timerId = null;
+      timerSec = 300;
+      renderTimer();
+      document.getElementById("timerStart").textContent = "Start";
+    };
+
+    // Init
+    applyTheme();
+    updateProgress();
+    renderRail();
+    renderMod();
+    showCard();
+    renderScenarios();
+    renderPlan();
+    renderCheat();
+  </script>
+</body>
+</html>

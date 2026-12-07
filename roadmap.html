@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nCino Developer Complete Learning &amp; Interview Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-alt: #0e1526;
+      --surface: #141d33;
+      --surface-variant: #1a2642;
+      --surface-hover: #223257;
+      --border: #233355;
+      --border-accent: #334b7a;
+      --ink: #f0f4fc;
+      --ink-secondary: #c2cfeb;
+      --muted: #8295be;
+      --brand: #00a1e0;
+      --brand-glow: rgba(0, 161, 224, 0.25);
+      --accent: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.2);
+      --warn: #f59e0b;
+      --purple: #8b5cf6;
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-alt: #f1f5f9;
+      --surface: #ffffff;
+      --surface-variant: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-accent: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --brand: #0284c7;
+      --brand-glow: rgba(2, 132, 199, 0.15);
+      --accent: #059669;
+      --accent-glow: rgba(5, 150, 105, 0.15);
+      --warn: #d97706;
+      --purple: #7c3aed;
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+
+    .meta-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .meta-tag {
+      background: var(--brand-glow);
+      color: var(--brand);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0, 161, 224, 0.3);
+      font-family: var(--font-mono);
+    }
+
+    .meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-accent); }
+    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn.primary:hover { opacity: 0.92; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg-alt) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--ink-secondary);
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--brand);
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    .prog-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .prog-track {
+      flex: 1;
+      min-width: 220px;
+      height: 10px;
+      background: var(--surface-variant);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    /* Phase Timeline */
+    .phases {
+      display: grid;
+      gap: 20px;
+    }
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .phase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .phase-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .phase-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .phase-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .milestone {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .milestone:hover { border-color: var(--brand); }
+    .milestone.done { border-color: var(--accent); background: rgba(16, 185, 129, 0.08); }
+    .milestone input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .milestone-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .milestone-sub { font-size: 13px; color: var(--muted); }
+    .milestone-tags {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mtag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    /* Architecture Map */
+    .arch-banner {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .arch-banner h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+    .arch-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .arch-box {
+      background: var(--surface-variant);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .arch-box h3 {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+    .arch-box p { font-size: 13px; color: var(--ink-secondary); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="meta-bar">
+      <div class="meta-left">
+        <span class="meta-tag">nCino · Bank Operating System</span>
+        <span style="color:var(--muted);">Developer Enablement &amp; Interview Roadmap</span>
+      </div>
+      <div class="meta-right">
+        <a class="btn primary" href="index.html">Open Interview Prep Workbench →</a>
+        <button class="btn" id="themeBtn" type="button">Light Mode</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>nCino Developer Learning &amp; Interview Roadmap</h1>
+      <p>A structured 4-phase mastery path from Salesforce foundations to senior nCino architecture: <code>LLC_BI</code> data modeling, <code>nFORCE</code> UI routing, <code>BeanRegistry</code> Apex services, <code>nFUSE</code> core integrations, and <code>lookupKey__c</code> relational DevOps.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-val">4 Phases</div><div class="kpi-lbl">Structured Progression</div></div>
+        <div class="kpi"><div class="kpi-val">16 Milestones</div><div class="kpi-lbl">Checkable Objectives</div></div>
+        <div class="kpi"><div class="kpi-val">10 Modules</div><div class="kpi-lbl">Interactive Workbench</div></div>
+        <div class="kpi"><div class="kpi-val">7 Days</div><div class="kpi-lbl">Interview Sprint</div></div>
+      </div>
+
+      <div class="prog-row">
+        <span id="progText" style="font-family:var(--font-mono);font-size:13px;color:var(--muted);">0 / 16 milestones completed</span>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+    </section>
+
+    <section class="phases" id="phasesContainer"></section>
+
+    <section class="arch-banner">
+      <h2>nCino 4-Package Architecture Quick Map</h2>
+      <div class="arch-cols">
+        <div class="arch-box">
+          <h3>LLC_BI (Core Banking)</h3>
+          <p>Loans, Product Packages, Legal Entities, Collateral2, Covenants, Fees, Deposits, and Document Manager.</p>
+        </div>
+        <div class="arch-box">
+          <h3>nFORCE (Framework &amp; UI)</h3>
+          <p>Routes, Route Groups, Screens, Screen Sections, Section Configurations, BeanRegistry, UnitOfWork, and ACrossPackageService.</p>
+        </div>
+        <div class="arch-box">
+          <h3>nFUSE (Integrations)</h3>
+          <p>SendService, AMiddlewareMessage, Plugin Configurations, Named Credentials, and Transaction_Log__c.</p>
+        </div>
+        <div class="arch-box">
+          <h3>DevOps (lookupKey__c)</h3>
+          <p>Config stored as sObject data records migrated via SFDMU, Copado Data Deploy, or nCino Release Management.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PHASES = [
+      {
+        badge: "Phase 1 · Days 1–2",
+        title: "Platform Architecture & Core Data Model",
+        desc: "Understand how nCino's managed packages sit on Salesforce and master commercial/retail lending relationships.",
+        items: [
+          { id: "p1_1", title: "Managed Package Boundaries", sub: "Distinguish LLC_BI, nFORCE, nFUSE, and nDESIGN responsibilities.", tags: ["LLC_BI", "nFORCE", "nFUSE"] },
+          { id: "p1_2", title: "Deal & Facility Hierarchy", sub: "Map Product_Package__c → Loan__c → Parent_Loan__c (Master/Takedowns).", tags: ["Product_Package__c", "Loan__c"] },
+          { id: "p1_3", title: "Entity Involvement & Connections", sub: "Use LLC_BI__Legal_Entities__c for Borrowers, Guarantors & Ownership %.", tags: ["Legal_Entities__c", "Connection__c"] },
+          { id: "p1_4", title: "Collateral & Covenants", sub: "Query Loan_Collateral2__c (Lien/Pledge) and Covenant2__c / Compliance2__c.", tags: ["Loan_Collateral2__c", "Covenant2__c"] }
+        ]
+      },
+      {
+        badge: "Phase 2 · Days 3–4",
+        title: "nFORCE UI, Product Catalog & DocMan",
+        desc: "Build and extend nCino screens without touching standard Salesforce Page Layouts.",
+        items: [
+          { id: "p2_1", title: "nFORCE Routing Chain", sub: "Trace Route_Group__c → Route__c → Screen__c → Screen_Section__c.", tags: ["nFORCE__Route__c", "Field Sets"] },
+          { id: "p2_2", title: "Custom LWC & Conditional Rendering", sub: "Embed LWCs with WITH SECURITY_ENFORCED and nFORCE__Business_Rule__c.", tags: ["LWC", "Business_Rule__c"] },
+          { id: "p2_3", title: "3-Tier Product Catalog & Pricing", sub: "Configure Product_Line__c → Product_Type__c → Product__c & Fee rollups.", tags: ["Product__c", "Pricing_Stream__c"] },
+          { id: "p2_4", title: "Document Manager & Smart Checklist", sub: "Separate ClosingChecklist__c templates from LLC_LoanDocument__c instances.", tags: ["DocManager", "LLC_LoanDocument__c"] }
+        ]
+      },
+      {
+        badge: "Phase 3 · Days 5–6",
+        title: "nCino Apex, nFUSE & Governor Limits",
+        desc: "Write enterprise-grade Apex using nCino's DI container, async patterns, and middleware.",
+        items: [
+          { id: "p3_1", title: "BeanRegistry & Cross-Package Services", sub: "Invoke nCino services via nFORCE.BeanRegistry and ACrossPackageService.", tags: ["BeanRegistry", "UnitOfWork"] },
+          { id: "p3_2", title: "Trigger Governance & Recursion", sub: "Protect LLC_BI__Loan__c saves with static guards and Custom Metadata switches.", tags: ["TriggerHandler", "CPU Limits"] },
+          { id: "p3_3", title: "nFUSE Core & Credit Integrations", sub: "Orchestrate callouts via nFUSE.SendService and debug nFUSE__Transaction_Log__c.", tags: ["nFUSE", "Transaction_Log__c"] },
+          { id: "p3_4", title: "Async Offloading & Flows", sub: "Keep Before-Save Flows lean; offload Core Booking to Queueable / Platform Events.", tags: ["Queueable", "Platform Events"] }
+        ]
+      },
+      {
+        badge: "Phase 4 · Day 7",
+        title: "Security, Relational DevOps & Mock Interviews",
+        desc: "Nail the #1 senior interview differentiator: deploying nCino configuration data cleanly.",
+        items: [
+          { id: "p4_1", title: "Sharing & Loan Team Security", sub: "Combine Private OWD, Loan_Team__c, Sharing Rules, and Permission Sets.", tags: ["OWD Private", "Loan_Team__c"] },
+          { id: "p4_2", title: "Relational Data Migration", sub: "Deploy Routes, Screens & Products via SFDMU/Copado using lookupKey__c.", tags: ["lookupKey__c", "SFDMU"] },
+          { id: "p4_3", title: "@TestSetup Product Catalog Factory", sub: "Write bulkified Apex unit tests with Test.startTest()/stopTest() & HttpCalloutMock.", tags: ["@TestSetup", "HttpCalloutMock"] },
+          { id: "p4_4", title: "Timed Architecture Scenarios", sub: "Complete all 4 senior scenarios & 20 flashcards in the Workbench.", tags: ["Mock Interview", "Workbench"] }
+        ]
+      }
+    ];
+
+    const LS_KEY = "ncino_roadmap_v1";
+    let state = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    state.done = state.done || {};
+    state.theme = state.theme || "dark";
+
+    function save() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function updateProgress() {
+      const total = PHASES.reduce((acc, p) => acc + p.items.length, 0);
+      const count = PHASES.reduce((acc, p) => acc + p.items.filter(i => state.done[i.id]).length, 0);
+      document.getElementById("progText").textContent = `${count} / ${total} milestones completed`;
+      document.getElementById("progFill").style.width = `${Math.round((count / total) * 100)}%`;
+    }
+
+    function renderPhases() {
+      const container = document.getElementById("phasesContainer");
+      container.innerHTML = PHASES.map(p => `
+        <article class="phase-card">
+          <div class="phase-head">
+            <div>
+              <span class="phase-badge">${p.badge}</span>
+              <h2>${p.title}</h2>
+              <p class="phase-desc">${p.desc}</p>
+            </div>
+            <a class="btn" href="index.html">Practice in Workbench →</a>
+          </div>
+          <div class="milestone-grid">
+            ${p.items.map(it => {
+              const checked = !!state.done[it.id];
+              return `
+                <label class="milestone ${checked ? "done" : ""}">
+                  <input type="checkbox" data-id="${it.id}" ${checked ? "checked" : ""} />
+                  <div>
+                    <div class="milestone-title">${it.title}</div>
+                    <div class="milestone-sub">${it.sub}</div>
+                    <div class="milestone-tags">${it.tags.map(t => `<span class="mtag">${t}</span>`).join("")}</div>
+                  </div>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      container.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.onchange = () => {
+          state.done[cb.dataset.id] = cb.checked;
+          save();
+          updateProgress();
+          renderPhases();
+        };
+      });
+    }
+
+    document.getElementById("themeBtn").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      save();
+      applyTheme();
+    };
+
+    applyTheme();
+    updateProgress();
+    renderPhases();
+  </script>
+</body>
+</html>

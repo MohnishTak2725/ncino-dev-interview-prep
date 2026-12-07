@@ -8,14 +8,6 @@ An interactive, single-file HTML/CSS/JS interview preparation workbench and lear
 
 ---
 
-## Quick Links
-- **Live Web App (GitHub Pages):** https://mohnishtak2725.github.io/ncino-dev-interview-prep/
-- **Local Preview:** Open `index.html` directly in your browser, or run:
-  ```bash
-  python3 -m http.server 8000
-  # Then open http://localhost:8000
-  ```
-
 ## What's Included
 - **10 Core Modules (Learn · Code · Quiz):**
   1. nCino Platform & Package Architecture (`LLC_BI`, `nFORCE`, `nFUSE`, `nDESIGN`)

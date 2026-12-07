@@ -1,9 +1,12 @@
 # nCino Developer Interview Prep Workbench
 
-> **[Open the Interactive Prep Guide](https://mohnishtak2725.github.io/ncino-dev-interview-prep/)** · **[Open the Learning Roadmap](https://mohnishtak2725.github.io/ncino-dev-interview-prep/roadmap.html)**  
-> *(Enable GitHub Pages under **Settings → Pages → Deploy from branch `main` / `(root)`** to activate these live URLs.)*
+An interactive, single-file HTML/CSS/JS interview preparation workbench and learning roadmap for **nCino Developers** on the Salesforce Platform.
 
-An interactive, single-file HTML/CSS/JS interview preparation workbench for **nCino Developers** on the Salesforce Platform.
+## 🌐 Live Portal
+👉 **[https://mohnishtak2725.github.io/ncino-dev-interview-prep/](https://mohnishtak2725.github.io/ncino-dev-interview-prep/)**  
+🗺️ **Roadmap:** **[https://mohnishtak2725.github.io/ncino-dev-interview-prep/roadmap.html](https://mohnishtak2725.github.io/ncino-dev-interview-prep/roadmap.html)**
+
+---
 
 ## Quick Links
 - **Live Web App (GitHub Pages):** https://mohnishtak2725.github.io/ncino-dev-interview-prep/
